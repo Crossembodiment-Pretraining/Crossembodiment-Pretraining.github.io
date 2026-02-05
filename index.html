@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="What Makes a Good Pre-training? Dissecting Pre-training Science for Cross-Embodiment Transfer">
+  <meta name="keywords" content="Nerfies, D-NeRF, NeRF">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Makes a Good Pre-training? Dissecting Pre-training Science for Cross-Embodiment Transfer</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/logo.png">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <style>
+    .video-slider-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .video-slider {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      justify-content: center;
+    }
+    .slider-btn {
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .slider-btn:hover {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+  </style>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+    let currentIndex = 0;
+    const videos = document.querySelectorAll(".video-slide");
+
+    function showVideo(index) {
+        videos.forEach((video, i) => {
+            video.style.display = i === index ? "block" : "none";
+        });
+    }
+
+    function prevVideo() {
+        currentIndex = (currentIndex === 0) ? videos.length - 1 : currentIndex - 1;
+        showVideo(currentIndex);
+    }
+
+    function nextVideo() {
+        currentIndex = (currentIndex === videos.length - 1) ? 0 : currentIndex + 1;
+        showVideo(currentIndex);
+    }
+
+    document.querySelector(".slider-btn.left").addEventListener("click", prevVideo);
+    document.querySelector(".slider-btn.right").addEventListener("click", nextVideo);
+});
+
+  </script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">What Makes a Good Pre-training? <br>Dissecting Pre-training Science for Cross-Embodiment Transfer</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a>Yefei Chen</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a>Junjie Wen</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a>Zhongyi Zhou</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a>Minjie Zhu</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a>Jinming Li</a><sup>3</sup>,
+            </span>
+            <br>
+            <span class="author-block">
+              <a>Yaxuan Li</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a>Yaxin Peng</a><sup>3</sup>,
+            </span>
+            <span class="author-block">
+              <a>Chaomin Shen</a><sup>1,&dagger;</sup>,
+            </span>
+            <span class="author-block">
+              <a>Yichen Zhu</a><sup>2,&dagger;</sup>,
+            </span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>East China Normal University,</span>
+            <span class="author-block"><sup>2</sup>————————,</span>
+            <span class="author-block"><sup>3</sup>Shanghai University</span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <!-- <span class="author-block"><sup>*</sup>Equal contribution</span> -->
+            <span class="author-block"><sup>&dagger;</sup>Corresponding author</span>
+            
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="xx"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- arXiv Link. -->
+              <span class="link-block">
+                <a href="xx"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser Video -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video id="teaser" controls="100%">
+        <source src="static/videos/video.mp4" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered">
+        <!-- 在这里添加视频描述文字 -->
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          The success of vision-language-action (VLA) models has fueled the consensus that aggregating cross-embodiment data is key to generalist policies. However, given the significant structural heterogeneity across robot embodiments, the efficacy of simple data scaling remains questionable. To address this, we systematically investigate the efficacy of cross-embodiment pre-training by dissecting critical dimensions: morphological similarity, data diversity, dataset scale, and training duration. Through rigorous experiments on real-world dexterous manipulation tasks and the RoboTwin 2.0 benchmark, we reveal that morphological similarity dictates transfer outcomes: pre-training on similar robots improves performance, whereas using significantly dissimilar robots induces negative transfer. Furthermore, we identify an asymmetry in data diversity: expanding the breadth of tasks yields significantly higher generalization gains than merely increasing visual variations. Finally, we show that scaling effects are significant: enlarging pre-training datasets consistently improves downstream success rates, while the capability to handle complex, long-horizon tasks exhibits emergence as training duration increases. Our findings suggest that future generalist robot learning paradigms must shift from ''blind data aggregation'' to ''embodiment-aware data curation''.
+        </div>
+      </div>
+    </div>
+    <!-- Teaser Image -->
+    <div class="columns">
+      <div class="column has-text-centered">
+        <img src="./static/image/cross embodiment pretrain.png"
+              class="move-exp" style="max-width: 80%; height: auto;"/>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+
+<!-- Experiments Section -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3 is-centered has-text-centered">Experiments</h2>
+
+        <!-- 1. Real Robot Experiments -->
+        <h3 class="title is-4 has-text-centered">Real Robot Experiments</h3>
+        <div class="content has-text-justified">
+          <p>
+            Demonstrated a 73% success rate on the complex "Folding Pants" task, proving that pre-training effectively transfers motor skills and unlocks emergent capabilities for long-horizon manipulation.
+          </p>
+        </div>
+        <div class="columns">
+          <div class="column has-text-centered">
+            <p style="font-size: 100%"><b>Without Pre-training</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/real_robot/real_exp_withoutpre_2/real_exp_withoutpre_2-1.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p style="font-size: 100%"><b>With Pre-training</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/real_robot/real_exp_withpre_2/real_exp_withpre_2-1.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p style="font-size: 100%"><b>Results</b></p>
+            <img src="static/image/realexp_result.png" style="border-radius: 5px; width: 100%; height: auto;"/>
+          </div>
+        </div>
+        <br/>
+
+        <!-- 2. Morphological Similarity Experiments -->
+        <h3 class="title is-4 has-text-centered">Effect of Morphological Similarity</h3>
+        <div class="content has-text-justified">
+          <p>
+            Identified morphological similarity as the decisive factor for success; pre-training on compatible robots boosts performance, whereas dissimilar embodiments induce negative transfer that is worse than training from scratch.
+          </p>
+        </div>
+        <!-- Task 1 -->
+        <p class="has-text-centered" style="font-size: 110%; margin-bottom: 10px;"><b>Grab Roller</b></p>
+        <div class="columns">
+          <div class="column has-text-centered">
+            <p><b>ARX</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp1/grab/arx/episode4.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>ARX+Franka</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp1/grab/arxfranka/episode4.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>Franka</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp1/grab/franka/episode4.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <!-- Task 2 -->
+        <p class="has-text-centered" style="font-size: 110%; margin-bottom: 10px;"><b>Lift Pot</b></p>
+        <div class="columns">
+          <div class="column has-text-centered">
+            <p><b>ARX</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp1/lift pot/arx/episode7.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>ARX+Franka</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp1/lift pot/arxfranka/episode7.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>Franka</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp1/lift pot/franka/episode7.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <!-- Task 3 -->
+        <p class="has-text-centered" style="font-size: 110%; margin-bottom: 10px;"><b>Place Shoe</b></p>
+        <div class="columns">
+          <div class="column has-text-centered">
+            <p><b>ARX</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp1/place shoe/arx/episode2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>ARX+Franka</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp1/place shoe/arxfranka/episode1.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>Franka</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp1/place shoe/franka/episode1.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <!-- Task 4 -->
+        <p class="has-text-centered" style="font-size: 110%; margin-bottom: 10px;"><b>Stack Blocks Two</b></p>
+        <div class="columns">
+          <div class="column has-text-centered">
+            <p><b>ARX </b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp1/stack/arx/episode14.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>ARX+Franka</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp1/stack/arx-franka/episode13.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>Franka</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp1/stack/franka/episode13.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <br/>
+
+        <!-- 3. Data Diversity Experiments -->
+        <h3 class="title is-4 has-text-centered">Effect of Data Diversity</h3>
+        <div class="content has-text-justified">
+          <p>
+            We revealed that behavioral diversity drives generalization more than visual variety, as expanding task breadth yielded significantly higher performance gains (+10%) compared to merely increasing visual randomization (+3%).
+          </p>
+        </div>
+        <!-- Scene Diversity -->
+        <p class="has-text-centered" style="font-size: 110%; margin-bottom: 10px;"><b>Scene Diversity</b></p>
+        <div class="columns">
+          <div class="column has-text-centered">
+            <p><b>Clean Scene</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp2/diversity/scene/less/episode0.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>Diverse Scene</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp2/diversity/scene/more/episode0.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <!-- Object Diversity -->
+        <p class="has-text-centered" style="font-size: 110%; margin-bottom: 10px;"><b>Object Diversity</b></p>
+        <div class="columns">
+          <div class="column has-text-centered">
+            <p><b>Less Object</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp2/diversity/object/less/episode1.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>More Object</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp2/diversity/object/more/episode1.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <!-- Task Diversity -->
+        <p class="has-text-centered" style="font-size: 110%; margin-bottom: 10px;"><b>Task Diversity</b></p>
+        <div class="columns">
+          <div class="column has-text-centered">
+            <p><b>Aligned Task</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp2/diversity/task/lesss/episode0.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>Diverse Task</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp2/diversity/task/more/episode0.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <br/>
+
+        <!-- 4. Dataset Scale Experiments -->
+        <h3 class="title is-4 has-text-centered">Effect of Dataset Scale</h3>
+        <div class="content has-text-justified">
+          <p>
+            We validated that scaling laws hold for robotics, showing a clear positive correlation where larger, morphologically aligned datasets consistently improve downstream success rates.
+          </p>
+        </div>
+
+        <!-- Task 1 -->
+        <p class="has-text-centered" style="font-size: 110%; margin-bottom: 10px;"><b>Lift Pot</b></p>
+        <div class="columns">
+          <div class="column has-text-centered">
+            <p><b>25%</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp3/size2/025/episode0.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>50%</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp3/size2/05/episode0.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>75%</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp3/size2/075/episode0.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>100%</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp3/size2/1/episode0.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <p class="has-text-centered" style="font-size: 110%; margin-bottom: 10px;"><b>Shake Bottle</b></p>
+        <div class="columns">
+          <div class="column has-text-centered">
+            <p><b>25%</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp3/size/025/episode5.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>50%</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp3/size/05/episode5.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>75%</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp3/size/075/episode5.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column has-text-centered">
+            <p><b>100%</b></p>
+            <video autoplay controls muted loop playsinline style="border-radius: 5px; width: 100%;">
+              <source src="static/videos/simulation_exp/exp3/size/1/episode5.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{park2021nerfies,
+  title     = {What Makes a Good Pre-training? Dissecting Pre-training Science for Cross-Embodiment Transfer},
+  author    = {Yefei Chen, Junjie Wen, Zhongyi Zhou, Minjie Zhu, Jinming Li, Yaxuan Li, Yaxin Peng, Chaomin Shen, Yichen Zhu},
+  booktitle = {Arxiv},
+  year      = {2025},
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content has-text-centered">
+          <p>
+            Website template borrowed from <a
+                                href="https://github.com/nerfies/nerfies.github.io">NeRFies</a>
+                                and <a href="https://eureka-research.github.io/">Eureka</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
